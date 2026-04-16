@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Market Prediction Dashboard</title>
+    <link rel="preconnect" href="https://docs.google.com">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Indian Market Triggers</p>
+        <h1>Market Prediction Dashboard</h1>
+      </div>
+      <div class="status" id="feedStatus">Loading feed</div>
+    </header>
+
+    <main>
+      <section class="summary-grid" aria-label="Market summary">
+        <article class="metric">
+          <span class="metric-label">Latest Run</span>
+          <strong id="latestRun">--</strong>
+          <small id="latestRunMeta">Waiting for data</small>
+        </article>
+        <article class="metric">
+          <span class="metric-label">Hit Rate</span>
+          <strong id="hitRate">--</strong>
+          <small id="hitRateMeta">Evening reviews only</small>
+        </article>
+        <article class="metric">
+          <span class="metric-label">Total Score</span>
+          <strong id="totalScore">--</strong>
+          <small id="scoreMeta">+1 / 0 / -1 method</small>
+        </article>
+        <article class="metric">
+          <span class="metric-label">Tracked Rows</span>
+          <strong id="rowCount">--</strong>
+          <small id="dateRange">No dates yet</small>
+        </article>
+      </section>
+
+      <section class="dashboard-band">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Today</p>
+            <h2>Current Market View</h2>
+          </div>
+          <div class="controls" aria-label="Filters">
+            <select id="instrumentFilter" aria-label="Instrument filter">
+              <option value="all">All instruments</option>
+            </select>
+            <select id="runTypeFilter" aria-label="Run type filter">
+              <option value="all">All runs</option>
+              <option value="Morning Brief">Morning Brief</option>
+              <option value="Evening Review">Evening Review</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="today-grid" id="todayGrid"></div>
+      </section>
+
+      <section class="split">
+        <div class="panel">
+          <div class="section-head compact">
+            <div>
+              <p class="eyebrow">Accuracy</p>
+              <h2>Score Trend</h2>
+            </div>
+          </div>
+          <canvas id="scoreChart" width="900" height="340" aria-label="Score trend chart"></canvas>
+        </div>
+
+        <div class="panel">
+          <div class="section-head compact">
+            <div>
+              <p class="eyebrow">Leaders</p>
+              <h2>Instrument Accuracy</h2>
+            </div>
+          </div>
+          <div class="ranking" id="ranking"></div>
+        </div>
+      </section>
+
+      <section class="dashboard-band">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">History</p>
+            <h2>Daily Trigger Log</h2>
+          </div>
+          <input id="searchBox" type="search" placeholder="Search date, instrument, driver" aria-label="Search log">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Run</th>
+                <th>Instrument</th>
+                <th>Prediction</th>
+                <th>Actual</th>
+                <th>Score</th>
+                <th>Confidence</th>
+                <th>Summary</th>
+              </tr>
+            </thead>
+            <tbody id="logTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
